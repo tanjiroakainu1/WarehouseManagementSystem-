@@ -30,11 +30,21 @@ export async function sendAssistantMessage(payload: AssistantRequest): Promise<A
       body: JSON.stringify(payload),
     });
 
-    const data = (await res.json()) as AssistantResponse;
-    if (!data.ok) {
-      return { ok: false, error: data.error || 'Assistant could not respond. Please try again.' };
+    const text = await res.text();
+    try {
+      const data = JSON.parse(text) as AssistantResponse;
+      if (!data.ok) {
+        return { ok: false, error: data.error || 'Assistant could not respond. Please try again.' };
+      }
+      return data;
+    } catch {
+      return {
+        ok: false,
+        error: res.ok
+          ? 'Assistant returned an invalid response. Please try again.'
+          : `Assistant unavailable (${res.status}). Check Vercel env vars and redeploy.`,
+      };
     }
-    return data;
   } catch {
     return { ok: false, error: 'Network error. Check your connection and try again.' };
   }
