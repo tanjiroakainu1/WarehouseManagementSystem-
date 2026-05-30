@@ -156,15 +156,23 @@ body.sidebar-open {
   animation: dev-glow 2.5s ease-in-out infinite;
 }
 
-/* FlowAI floating assistant */
+/* FlowAI floating assistant — docked bottom-right */
+.flowai-dock {
+  pointer-events: none;
+}
+
+.flowai-dock > * {
+  pointer-events: auto;
+}
+
 @keyframes flowai-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-3px); }
 }
 
 @keyframes flowai-pulse-ring {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.45); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
 }
 
 @keyframes flowai-typing {
@@ -180,20 +188,16 @@ body.sidebar-open {
 .flowai-launcher::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -5px;
   border-radius: 9999px;
   background: linear-gradient(135deg, #fb923c, #f97316, #fdba74);
-  opacity: 0.35;
+  opacity: 0.4;
   z-index: -1;
   animation: flowai-pulse-ring 2s ease-out infinite;
 }
 
 .flowai-launcher-active {
   animation: none;
-}
-
-.flowai-orb {
-  animation: flowai-float 2.5s ease-in-out infinite;
 }
 
 .flowai-typing span {
@@ -212,12 +216,8 @@ body.sidebar-open {
   transform: translateY(-1px);
 }
 
-.flowai-send:active {
+.flowai-send:active:not(:disabled) {
   transform: scale(0.95);
-}
-
-.flowai-panel-open {
-  pointer-events: auto;
 }
 
 .flowai-messages {
@@ -241,25 +241,21 @@ body.sidebar-open {
   word-break: break-word;
 }
 
-.flowai-panel {
-  bottom: 5.5rem;
-  right: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .flowai-panel {
-    bottom: 5.75rem;
-    right: 1.25rem;
-  }
-}
-
 @media (max-width: 639px) {
-  .flowai-panel {
+  .flowai-dock {
     left: 0.5rem;
     right: 0.5rem;
-    width: auto;
-    max-height: calc(100dvh - 4.5rem) !important;
-    height: calc(100dvh - 4.5rem) !important;
+    align-items: stretch;
+  }
+
+  .flowai-panel {
+    width: 100% !important;
+    max-height: calc(100dvh - 5.5rem) !important;
+    height: calc(100dvh - 5.5rem) !important;
+  }
+
+  .flowai-launcher {
+    align-self: flex-end;
   }
 
   .flowai-launcher span:last-child {
