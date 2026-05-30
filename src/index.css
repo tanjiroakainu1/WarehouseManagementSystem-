@@ -173,6 +173,7 @@ body.sidebar-open {
 }
 
 .flowai-launcher {
+  position: relative;
   animation: flowai-float 3s ease-in-out infinite;
 }
 
@@ -219,11 +220,49 @@ body.sidebar-open {
   pointer-events: auto;
 }
 
+.flowai-messages {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.flowai-messages::-webkit-scrollbar,
+.flowai-chips::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.flowai-messages::-webkit-scrollbar-thumb,
+.flowai-chips::-webkit-scrollbar-thumb {
+  background: #fdba74;
+  border-radius: 999px;
+}
+
+.flowai-bubble {
+  word-break: break-word;
+}
+
+.flowai-panel {
+  bottom: 5.5rem;
+  right: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .flowai-panel {
+    bottom: 5.75rem;
+    right: 1.25rem;
+  }
+}
+
 @media (max-width: 639px) {
   .flowai-panel {
-    bottom: 5rem;
-    left: 0.75rem;
-    right: 0.75rem;
+    left: 0.5rem;
+    right: 0.5rem;
     width: auto;
+    max-height: calc(100dvh - 4.5rem) !important;
+    height: calc(100dvh - 4.5rem) !important;
+  }
+
+  .flowai-launcher span:last-child {
+    display: none;
   }
 }
